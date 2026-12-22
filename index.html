@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>দাওসা পীরগঞ্জ উচ্চ বিদ্যালয়ের এসএসসি ব্যাচ ২০২১-এর পুনর্মিলনী ২০২৭</title>
+  <meta name="description" content="দাওসা পীরগঞ্জ উচ্চ বিদ্যালয়ের এসএসসি ব্যাচ ২০২১-এর ৫ বছর পূর্তি পুনর্মিলনী ২০২৭ ফ্রেম মেকার। WE ARE SSC BATCH_2k21" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --sky-900: #0c4a6e;
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-700: #15803d;
+      --emerald-100: #dcfce7;
+      --crimson-700: #b91c1c;
+      --crimson-600: #dc2626;
+      --gold-400: #fbbf24;
+      --gold-200: #fde68a;
+      --gold-100: #fef3c7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-main: 0 26px 60px rgba(2, 6, 23, 0.52);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 0%, rgba(251, 191, 36, 0.18), transparent 42%),
+        linear-gradient(165deg, var(--sky-900) 0%, var(--emerald-950) 52%, #020617 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 10px 42px;
+    }
+
+    @media (min-width: 640px) {
+      .wrap {
+        padding: 24px 18px 54px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow: var(--shadow-main);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0369a1 0%, #0f766e 52%, var(--emerald-950) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 16px 18px;
+      border-bottom: 3px solid var(--gold-400);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-400), var(--gold-200), var(--gold-400));
+      color: var(--emerald-950);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .header h1 {
+      margin: 10px 0 4px;
+      font-family: "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .header h1 {
+        font-size: 26px;
+      }
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 13px;
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    .body {
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .body {
+        padding: 22px;
+      }
+    }
+
+    .mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      border-radius: var(--radius-md);
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--crimson-600), var(--crimson-700));
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(185, 28, 28, 0.28);
+    }
+
+    .canvas-frame {
+      width: 100%;
+      max-width: 580px;
+      aspect-ratio: 1080 / 1480;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid rgba(220, 38, 38, 0.5);
+      background: #e0f2fe;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
+    }
+
+    #posterCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #posterCanvas:active {
+      cursor: grabbing;
+    }
+
+    .tip {
+      margin: 10px 0 14px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .name-card {
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #fffbeb 0%, #f0fdf4 100%);
+      border: 1.5px solid rgba(217, 119, 6, 0.38);
+    }
+
+    .name-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--emerald-950);
+      margin-bottom: 7px;
+    }
+
+    .name-hint {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .name-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #memberNameInput {
+      flex: 1;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-family: "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    #memberNameInput:focus {
+      border-color: var(--emerald-700);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+    }
+
+    .clear-name-btn {
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .upload-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px dashed var(--crimson-600);
+      background: #fef2f2;
+      color: var(--crimson-700);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .panel {
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .badge-val {
+      padding: 2px 9px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--crimson-700);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--crimson-600);
+      cursor: pointer;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tool-btn {
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    details.tune {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    details.tune summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    details.tune summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tune-grid {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+    }
+
+    .export-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 540px) {
+      .export-row {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .dl-jpg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: linear-gradient(135deg, var(--emerald-700), var(--emerald-900));
+      color: var(--gold-200);
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dl-png {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--emerald-700);
+      background: #ffffff;
+      color: var(--emerald-900);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .status {
+      margin-top: 10px;
+      min-height: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+
+    .status.ok {
+      padding: 8px 12px;
+      background: var(--emerald-100);
+      color: var(--emerald-950);
+    }
+
+    .status.warn {
+      padding: 8px 12px;
+      background: var(--gold-100);
+      color: #92400e;
+    }
+
+    .caption-box {
+      margin-top: 18px;
+      padding: 15px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #fffbeb 0%, #f0fdf4 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+    }
+
+    .caption-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--emerald-950);
+      margin-bottom: 8px;
+    }
+
+    .caption-text {
+      margin: 0 0 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-line;
+      color: #1e293b;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--emerald-950);
+      color: var(--gold-200);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .note {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #bae6fd;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-label="দাওসা পীরগঞ্জ উচ্চ বিদ্যালয় পুনর্মিলনী ২০২৭ ফটো ফ্রেম">
+      <header class="header">
+        <span class="pill">পুনর্মিলনী ২০২৭ • WE ARE SSC BATCH_2k21</span>
+        <h1>দাওসা পীরগঞ্জ উচ্চ বিদ্যালয়ের এসএসসি ব্যাচ ২০২১-এর পুনর্মিলনী ২০২৭</h1>
+        <p>রেজিস্ট্রেশন কনফার্মেশন ফটোকার্ড ও ফ্রেম মেকার</p>
+      </header>
+
+      <div class="body">
+        <div class="mode-bar" role="tablist">
+          <button type="button" id="posterModeBtn" class="mode-btn active" role="tab" aria-selected="true">
+            🎓 মেগা ফ্রেম মোড
+          </button>
+          <button type="button" id="profileModeBtn" class="mode-btn" role="tab" aria-selected="false">
+            🖼️ ফুল প্রোফাইল ফ্রেম
+          </button>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="posterCanvas" width="1080" height="1480"></canvas>
+        </div>
+        <p class="tip">
+          বৃত্তাকার ফ্রেমে নিজের ছবি টেনে বসান • স্লাইডার বা দুই আঙুলে জুম করুন
+        </p>
+
+        <div class="name-card">
+          <div class="name-label">
+            <label for="memberNameInput">✍️ আপনার নাম লিখুন</label>
+            <span class="name-hint">খালি রাখলে ফ্রেমে নাম দেখাবে না</span>
+          </div>
+          <div class="name-input-row">
+            <input
+              id="memberNameInput"
+              type="text"
+              maxlength="42"
+              placeholder="এখানে আপনার নাম লিখুন..."
+              autocomplete="name"
+            />
+            <button type="button" id="clearNameBtn" class="clear-name-btn" aria-label="নাম মুছুন">মুছুন</button>
+          </div>
+        </div>
+
+        <label for="userPhotoInput" class="upload-main">
+          <span>📷</span>
+          <span>আপনার প্রোফাইল ছবি দিন (JPG / PNG)</span>
+        </label>
+        <input id="userPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" />
+
+        <div class="panel">
+          <div class="panel-top">
+            <label for="zoomSlider">প্রোফাইল ছবির জুম</label>
+            <span id="zoomLabel" class="badge-val">100%</span>
+          </div>
+          <div class="zoom-row">
+            <button type="button" id="zoomOutBtn" class="step-btn" aria-label="জুম কমান">−</button>
+            <input id="zoomSlider" type="range" min="0.2" max="3.8" step="0.01" value="1" />
+            <button type="button" id="zoomInBtn" class="step-btn" aria-label="জুম বাড়ান">+</button>
+          </div>
+        </div>
+
+        <div class="tools">
+          <button type="button" id="rotateBtn" class="tool-btn">↻ ঘোরান</button>
+          <button type="button" id="flipBtn" class="tool-btn">↔ ফ্লিপ</button>
+          <button type="button" id="centerBtn" class="tool-btn">⊕ সেন্টার</button>
+          <button type="button" id="resetBtn" class="tool-btn">↺ রিসেট</button>
+        </div>
+
+        <details class="tune">
+          <summary>
+            <span>🎨 প্রোফাইল ছবির আলো ও কনট্রাস্ট</span>
+            <span>▾</span>
+          </summary>
+          <div class="tune-grid">
+            <div>
+              <div class="panel-top">
+                <label for="brightSlider">উজ্জ্বলতা</label>
+                <span id="brightLabel" class="badge-val">100%</span>
+              </div>
+              <input id="brightSlider" type="range" min="65" max="145" step="1" value="100" />
+            </div>
+            <div>
+              <div class="panel-top">
+                <label for="contrastSlider">কনট্রাস্ট</label>
+                <span id="contrastLabel" class="badge-val">100%</span>
+              </div>
+              <input id="contrastSlider" type="range" min="65" max="145" step="1" value="100" />
+            </div>
+          </div>
+        </details>
+
+        <div class="export-row">
+          <button type="button" id="dlJpgBtn" class="dl-jpg">
+            <span>⬇</span>
+            <span>HD JPG ডাউনলোড করুন</span>
+          </button>
+          <button type="button" id="dlPngBtn" class="dl-png">
+            <span>🖼️</span>
+            <span>PNG ডাউনলোড</span>
+          </button>
+        </div>
+
+        <div id="statusBox" class="status" role="status" aria-live="polite"></div>
+
+        <section class="caption-box" aria-label="ক্যাপশন">
+          <div class="caption-title">📋 ফেসবুক ও মেসেঞ্জারে শেয়ার করার ক্যাপশন</div>
+          <p id="captionText" class="caption-text"></p>
+          <button type="button" id="copyBtn" class="copy-btn">📋 ক্যাপশন কপি করুন</button>
+        </section>
+      </div>
+    </section>
+
+    <p class="note">
+      WE ARE SSC BATCH_2k21 • পুনর্মিলনী ২০২৭ অফিশিয়াল ফ্রেম মেকার
+    </p>
+  </main>
+
+  <script>
+    const SLOGAN_TEXT = "WE ARE SSC BATCH_2k21";
+
+    const canvas = document.getElementById("posterCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const posterModeBtn = document.getElementById("posterModeBtn");
+    const profileModeBtn = document.getElementById("profileModeBtn");
+    const memberNameInput = document.getElementById("memberNameInput");
+    const clearNameBtn = document.getElementById("clearNameBtn");
+    const userPhotoInput = document.getElementById("userPhotoInput");
+
+    const zoomSlider = document.getElementById("zoomSlider");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomLabel = document.getElementById("zoomLabel");
+
+    const rotateBtn = document.getElementById("rotateBtn");
+    const flipBtn = document.getElementById("flipBtn");
+    const centerBtn = document.getElementById("centerBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const brightSlider = document.getElementById("brightSlider");
+    const brightLabel = document.getElementById("brightLabel");
+    const contrastSlider = document.getElementById("contrastSlider");
+    const contrastLabel = document.getElementById("contrastLabel");
+
+    const dlJpgBtn = document.getElementById("dlJpgBtn");
+    const dlPngBtn = document.getElementById("dlPngBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const captionText = document.getElementById("captionText");
+    const statusBox = document.getElementById("statusBox");
+
+    let mode = "poster";
+    let memberName = "";
+    let userImg = null;
+    let hasCustomUserPhoto = false;
+
+    let scale = 1;
+    let baseScale = 1;
+    let offsetX = 0;
+    let offsetY = 0;
+    let rotationDeg = 0;
+    let flipX = 1;
+    let brightness = 100;
+    let contrast = 100;
+
+    const pointers = new Map();
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let pinchDist = null;
+    let pinchScale = 1;
+    let statusTimer = null;
+
+    function notify(msg, kind = "ok") {
+      statusBox.textContent = msg;
+      statusBox.className = `status ${kind}`;
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => {
+        statusBox.textContent = "";
+        statusBox.className = "status";
+      }, 3200);
+    }
+
+    function updateCaption() {
+      const cleanName = memberName.trim();
+      const nameLine = cleanName ? `👤 ${cleanName}\n` : "";
+      captionText.textContent =
+`অভিনন্দন! 🎓✨
+${nameLine}প্রিয় বন্ধু, আপনার রেজিস্ট্রেশন সফলভাবে সম্পন্ন হয়েছে।
+ফিরে আসুক স্মৃতি, জেগে উঠুক বন্ধুত্ব।
+
+${SLOGAN_TEXT}`;
+    }
+
+    function getCutout() {
+      return mode === "profile"
+        ? { cx: 540, cy: 556, r: 274 }
+        : { cx: 540, cy: 552, r: 288 };
+    }
+
+    function fitUserPhoto(resetFilters = false) {
+      if (resetFilters) {
+        brightness = 100;
+        contrast = 100;
+        rotationDeg = 0;
+        flipX = 1;
+        brightSlider.value = "100";
+        brightLabel.textContent = "100%";
+        contrastSlider.value = "100";
+        contrastLabel.textContent = "100%";
+      }
+
+      const c = getCutout();
+      const diam = c.r * 2;
+      if (!userImg) {
+        scale = 1;
+        baseScale = 1;
+        offsetX = 0;
+        offsetY = 0;
+        zoomSlider.value = "1";
+        zoomLabel.textContent = "100%";
+        return;
+      }
+
+      const swapped = rotationDeg % 180 !== 0;
+      const iw = swapped ? userImg.height : userImg.width;
+      const ih = swapped ? userImg.width : userImg.height;
+      const cover = Math.max(diam / iw, diam / ih);
+
+      baseScale = cover;
+      scale = cover;
+      offsetX = 0;
+      offsetY = 0;
+      zoomSlider.min = Math.max(0.15, cover * 0.4).toFixed(3);
+      zoomSlider.max = (cover * 3.8).toFixed(3);
+      zoomSlider.value = scale.toFixed(3);
+      updateZoomLabel();
+    }
+
+    function updateZoomLabel() {
+      const pct = Math.max(10, Math.round((baseScale > 0 ? scale / baseScale : scale) * 100));
+      zoomLabel.textContent = `${pct}%`;
+    }
+
+    function applyZoom(val) {
+      const minV = parseFloat(zoomSlider.min) || 0.15;
+      const maxV = parseFloat(zoomSlider.max) || 3.8;
+      scale = Math.min(maxV, Math.max(minV, val));
+      zoomSlider.value = scale.toFixed(3);
+      updateZoomLabel();
+      render();
+    }
+
+    function drawStar(cx, cy, spikes, outerR, innerR, color) {
+      let rot = (Math.PI / 2) * 3;
+      const step = Math.PI / spikes;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLeafCluster(x, y, angle, scaleVal) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.scale(scaleVal, scaleVal);
+      for (let i = -1; i <= 1; i++) {
+        ctx.save();
+        ctx.rotate(i * 0.44);
+        const lg = ctx.createLinearGradient(0, 0, 112, 0);
+        lg.addColorStop(0, "#15803d");
+        lg.addColorStop(1, "#84cc16");
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(56, -28, 114, 0);
+        ctx.quadraticCurveTo(56, 28, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawSkyAndDecor(w, h) {
+      const sky = ctx.createRadialGradient(w * 0.5, h * 0.25, 45, w * 0.5, h * 0.36, w * 1.05);
+      sky.addColorStop(0, "#ffffff");
+      sky.addColorStop(0.45, "#7dd3fc");
+      sky.addColorStop(1, "#0369a1");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.translate(w / 2, h * 0.34);
+      for (let i = 0; i < 28; i++) {
+        ctx.rotate((Math.PI * 2) / 28);
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.28)" : "rgba(12,74,110,0.08)";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-62, -1350);
+        ctx.lineTo(62, -1350);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // সোনালী ফ্রেম বর্ডার ও স্টার
+      ctx.save();
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.72)";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(14, 14, w - 28, h - 28);
+      ctx.restore();
+
+      drawLeafCluster(22, 44, 0.55, 1.12);
+      drawLeafCluster(116, 24, 0.92, 0.9);
+      drawLeafCluster(18, 170, 0.2, 0.92);
+      drawLeafCluster(w - 22, 44, 2.58, 1.12);
+      drawLeafCluster(w - 116, 24, 2.22, 0.9);
+      drawLeafCluster(w - 18, 170, 2.94, 0.92);
+
+      // বৃত্তের দুই পাশে ডেকোরেটিভ স্টার
+      drawStar(146, 460, 4, 24, 8, "rgba(254, 240, 138, 0.92)");
+      drawStar(934, 460, 4, 24, 8, "rgba(254, 240, 138, 0.92)");
+      drawStar(132, 665, 4, 18, 6, "rgba(255, 255, 255, 0.85)");
+      drawStar(948, 665, 4, 18, 6, "rgba(255, 255, 255, 0.85)");
+    }
+
+    function drawHeader(w) {
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // ১. বিদ্যালয়ের নাম
+      ctx.font = "900 54px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.lineWidth = 11;
+      ctx.strokeStyle = "#ffffff";
+      ctx.strokeText("দাওসা পীরগঞ্জ উচ্চ বিদ্যালয়ের", w / 2, 48, w - 160);
+      ctx.fillStyle = "#1e3a8a";
+      ctx.fillText("দাওসা পীরগঞ্জ উচ্চ বিদ্যালয়ের", w / 2, 48, w - 160);
+
+      // ২. ব্যাচ পিল
+      const bw = 590;
+      const bh = 46;
+      const by = 82;
+      const bg = ctx.createLinearGradient(w / 2 - bw / 2, by, w / 2 + bw / 2, by);
+      bg.addColorStop(0, "#eab308");
+      bg.addColorStop(0.5, "#fef08a");
+      bg.addColorStop(1, "#eab308");
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - bw / 2, by, bw, bh, 999);
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 32px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.fillText("এসএসসি ব্যাচ-২০২১-এর", w / 2, by + bh / 2 + 2, bw - 30);
+
+      // ৩. পুনর্মিলনী ২০২৭ (একক লাইন, ওভারল্যাপিং-মুক্ত)
+      const hy = 180;
+      ctx.font = "900 84px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.shadowColor = "rgba(15, 23, 42, 0.34)";
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 5;
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = "#ffffff";
+      ctx.strokeText("পুনর্মিলনী ২০২৭", w / 2, hy, w - 90);
+      ctx.shadowColor = "transparent";
+      ctx.fillStyle = "#b91c1c";
+      ctx.fillText("পুনর্মিলনী ২০২৭", w / 2, hy, w - 90);
+
+      ctx.restore();
+    }
+
+    function drawUserCircle() {
+      const c = getCutout();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(c.cx, c.cy, c.r, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(c.cx - c.r, c.cy - c.r, c.r * 2, c.r * 2);
+
+      if (userImg) {
+        ctx.filter = `brightness(${brightness}%) contrast(${contrast}%)`;
+        ctx.translate(c.cx + offsetX, c.cy + offsetY);
+        ctx.rotate((rotationDeg * Math.PI) / 180);
+        ctx.scale(scale * flipX, scale);
+        ctx.drawImage(userImg, -userImg.width / 2, -userImg.height / 2);
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.shadowColor = "rgba(15, 23, 42, 0.34)";
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+
+      ctx.beginPath();
+      ctx.arc(c.cx, c.cy, c.r + 18, 0, Math.PI * 2);
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+      ctx.shadowColor = "transparent";
+
+      const ringGrad = ctx.createLinearGradient(c.cx - c.r, c.cy - c.r, c.cx + c.r, c.cy + c.r);
+      ringGrad.addColorStop(0, "#facc15");
+      ringGrad.addColorStop(0.5, "#fef08a");
+      ringGrad.addColorStop(1, "#d97706");
+      ctx.beginPath();
+      ctx.arc(c.cx, c.cy, c.r + 6, 0, Math.PI * 2);
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = ringGrad;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawLowerSection(w, h) {
+      ctx.save();
+
+      // নিচের গ্লসি সবুজ-সোনালী ঢেউ
+      ctx.beginPath();
+      ctx.moveTo(0, 882);
+      ctx.bezierCurveTo(w * 0.28, 842, w * 0.72, 918, w, 876);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      const waveGreen = ctx.createLinearGradient(0, 868, 0, h);
+      waveGreen.addColorStop(0, "#16a34a");
+      waveGreen.addColorStop(0.55, "#15803d");
+      waveGreen.addColorStop(1, "#052e16");
+      ctx.fillStyle = waveGreen;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, h - 134);
+      ctx.bezierCurveTo(w * 0.34, h - 172, w * 0.68, h - 98, w, h - 138);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fillStyle = "#eab308";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, h - 98);
+      ctx.bezierCurveTo(w * 0.32, h - 126, w * 0.72, h - 68, w, h - 100);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fillStyle = "#022c22";
+      ctx.fill();
+
+      // বড় "অভিনন্দন!" ব্যাজ
+      const aw = 720;
+      const ah = 92;
+      const ay = 860;
+      const ag = ctx.createLinearGradient(w / 2 - aw / 2, ay, w / 2 + aw / 2, ay + ah);
+      ag.addColorStop(0, "#14532d");
+      ag.addColorStop(0.5, "#16a34a");
+      ag.addColorStop(1, "#14532d");
+
+      ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = ag;
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - aw / 2, ay, aw, ah, 999);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = "#fef08a";
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 58px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.fillText("অভিনন্দন!", w / 2, ay + ah / 2 + 3, aw - 36);
+
+      // ঐচ্ছিক নাম (খালি থাকলে দেখাবে না)
+      const cleanName = memberName.trim();
+      let msgTopY = 982;
+
+      if (cleanName) {
+        const nw = 820;
+        const nh = 64;
+        const ny = 974;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.roundRect(w / 2 - nw / 2, ny, nw, nh, 999);
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#fde047";
+        ctx.stroke();
+
+        ctx.fillStyle = "#022c22";
+        ctx.font = "900 40px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+        ctx.fillText(cleanName, w / 2, ny + nh / 2 + 2, nw - 40);
+        msgTopY = 1060;
+      }
+
+      // বড় রেজিস্ট্রেশন কনফার্মেশন বক্স
+      const boxW = 920;
+      const boxH = 118;
+      ctx.fillStyle = "#fefce8";
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - boxW / 2, msgTopY, boxW, boxH, 999);
+      ctx.fill();
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = "#eab308";
+      ctx.stroke();
+
+      ctx.fillStyle = "#1e3a8a";
+      ctx.font = "900 35px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.fillText("প্রিয় বন্ধু, আপনার রেজিস্ট্রেশন", w / 2, msgTopY + 39, boxW - 56);
+      ctx.fillText("সফলভাবে সম্পন্ন হয়েছে।", w / 2, msgTopY + 82, boxW - 56);
+
+      // বড় স্মৃতির লাইন
+      const mw = 760;
+      const mh = 64;
+      const my = msgTopY + 138;
+      ctx.fillStyle = "#064e3b";
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - mw / 2, my, mw, mh, 999);
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = "#fde047";
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 31px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.fillText("ফিরে আসুক স্মৃতি, জেগে উঠুক বন্ধুত্ব", w / 2, my + mh / 2 + 2, mw - 36);
+
+      // সবার শেষে বড় স্লোগান: WE ARE SSC BATCH_2k21
+      const sw = 740;
+      const sh = 68;
+      const sy = h - 86;
+      ctx.fillStyle = "#022c22";
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - sw / 2, sy, sw, sh, 999);
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#fde047";
+      ctx.stroke();
+
+      ctx.fillStyle = "#fde047";
+      ctx.font = "900 38px 'Hind Siliguri', sans-serif";
+      ctx.fillText(SLOGAN_TEXT, w / 2, sy + sh / 2 + 2, sw - 34);
+
+      ctx.restore();
+    }
+
+    function createPlaceholderUser() {
+      const off = document.createElement("canvas");
+      off.width = 720;
+      off.height = 720;
+      const o = off.getContext("2d");
+      o.fillStyle = "#cbd5e1";
+      o.fillRect(0, 0, 720, 720);
+      o.fillStyle = "#475569";
+      o.beginPath();
+      o.arc(360, 260, 130, 0, Math.PI * 2);
+      o.fill();
+      o.beginPath();
+      o.ellipse(360, 670, 268, 212, 0, Math.PI, Math.PI * 2);
+      o.fill();
+
+      const img = new Image();
+      img.onload = () => {
+        if (!hasCustomUserPhoto) {
+          userImg = img;
+          fitUserPhoto(true);
+          render();
+        }
+      };
+      img.src = off.toDataURL("image/png");
+    }
+
+    function render() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      drawSkyAndDecor(w, h);
+      drawHeader(w);
+      drawUserCircle();
+      drawLowerSection(w, h);
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const isPoster = nextMode === "poster";
+      posterModeBtn.classList.toggle("active", isPoster);
+      profileModeBtn.classList.toggle("active", !isPoster);
+      posterModeBtn.setAttribute("aria-selected", String(isPoster));
+      profileModeBtn.setAttribute("aria-selected", String(!isPoster));
+      fitUserPhoto(false);
+      render();
+    }
+
+    posterModeBtn.addEventListener("click", () => setMode("poster"));
+    profileModeBtn.addEventListener("click", () => setMode("profile"));
+
+    memberNameInput.value = "";
+    memberNameInput.addEventListener("input", (e) => {
+      memberName = e.target.value;
+      updateCaption();
+      render();
+    });
+
+    clearNameBtn.addEventListener("click", () => {
+      memberName = "";
+      memberNameInput.value = "";
+      updateCaption();
+      render();
+      notify("নাম মুছে ফেলা হয়েছে।");
+    });
+
+    userPhotoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          userImg = img;
+          hasCustomUserPhoto = true;
+          fitUserPhoto(true);
+          render();
+          notify("আপনার প্রোফাইল ছবি যুক্ত হয়েছে!");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    zoomSlider.addEventListener("input", (e) => applyZoom(parseFloat(e.target.value)));
+    zoomOutBtn.addEventListener("click", () => applyZoom(scale - baseScale * 0.1));
+    zoomInBtn.addEventListener("click", () => applyZoom(scale + baseScale * 0.1));
+
+    brightSlider.addEventListener("input", (e) => {
+      brightness = parseInt(e.target.value, 10);
+      brightLabel.textContent = `${brightness}%`;
+      render();
+    });
+
+    contrastSlider.addEventListener("input", (e) => {
+      contrast = parseInt(e.target.value, 10);
+      contrastLabel.textContent = `${contrast}%`;
+      render();
+    });
+
+    rotateBtn.addEventListener("click", () => {
+      if (!userImg) return;
+      rotationDeg = (rotationDeg + 90) % 360;
+      fitUserPhoto(false);
+      render();
+    });
+
+    flipBtn.addEventListener("click", () => {
+      if (!userImg) return;
+      flipX = flipX === 1 ? -1 : 1;
+      render();
+    });
+
+    centerBtn.addEventListener("click", () => {
+      if (!userImg) return;
+      offsetX = 0;
+      offsetY = 0;
+      render();
+      notify("ছবি সেন্টারে আনা হয়েছে।");
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (!userImg) return;
+      fitUserPhoto(true);
+      render();
+      notify("রিসেট সম্পন্ন হয়েছে।");
+    });
+
+    function toCanvasPt(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((clientX - rect.left) * canvas.width) / rect.width,
+        y: ((clientY - rect.top) * canvas.height) / rect.height
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!userImg) return;
+      canvas.setPointerCapture(e.pointerId);
+      const pt = toCanvasPt(e.clientX, e.clientY);
+      pointers.set(e.pointerId, pt);
+      if (pointers.size === 1) {
+        dragging = true;
+        dragStartX = pt.x - offsetX;
+        dragStartY = pt.y - offsetY;
+      } else if (pointers.size === 2) {
+        dragging = false;
+        const pts = Array.from(pointers.values());
+        pinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        pinchScale = scale;
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!userImg || !pointers.has(e.pointerId)) return;
+      const pt = toCanvasPt(e.clientX, e.clientY);
+      pointers.set(e.pointerId, pt);
+      if (pointers.size === 2 && pinchDist) {
+        const pts = Array.from(pointers.values());
+        const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        applyZoom(pinchScale * (d / pinchDist));
+      } else if (dragging && pointers.size === 1) {
+        offsetX = pt.x - dragStartX;
+        offsetY = pt.y - dragStartY;
+        render();
+      }
+    });
+
+    function endPointer(e) {
+      pointers.delete(e.pointerId);
+      if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+      if (pointers.size < 2) pinchDist = null;
+      if (pointers.size === 1) {
+        const rem = Array.from(pointers.values())[0];
+        dragging = true;
+        dragStartX = rem.x - offsetX;
+        dragStartY = rem.y - offsetY;
+      } else {
+        dragging = false;
+      }
+    }
+
+    canvas.addEventListener("pointerup", endPointer);
+    canvas.addEventListener("pointercancel", endPointer);
+
+    canvas.addEventListener("wheel", (e) => {
+      if (!userImg) return;
+      e.preventDefault();
+      applyZoom(scale + (e.deltaY < 0 ? baseScale * 0.08 : -baseScale * 0.08));
+    }, { passive: false });
+
+    function downloadImage(mime, filename) {
+      try {
+        render();
+        const a = document.createElement("a");
+        a.download = filename;
+        a.href = canvas.toDataURL(mime, 0.96);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        notify(`${filename} ডাউনলোড শুরু হয়েছে!`);
+      } catch (_) {
+        notify("ডাউনলোড করা যায়নি, আবার চেষ্টা করুন।", "warn");
+      }
+    }
+
+    dlJpgBtn.addEventListener("click", () => downloadImage("image/jpeg", "daosa-ssc2021-reunion-2027.jpg"));
+    dlPngBtn.addEventListener("click", () => downloadImage("image/png", "daosa-ssc2021-reunion-2027.png"));
+
+    copyBtn.addEventListener("click", () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = captionText.textContent.trim();
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        notify("ক্যাপশন কপি হয়েছে!");
+      } catch (_) {
+        notify("কপি করা যায়নি, ম্যানুয়ালি কপি করুন।", "warn");
+      }
+    });
+
+    updateCaption();
+    createPlaceholderUser();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => render());
+    }
+  </script>
+</body>
+</html>
