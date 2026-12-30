@@ -156,7 +156,7 @@
     .canvas-frame {
       width: 100%;
       max-width: 580px;
-      aspect-ratio: 1080 / 1480;
+      aspect-ratio: 4 / 5;
       margin: 0 auto;
       border-radius: 20px;
       overflow: hidden;
@@ -297,6 +297,19 @@
       color: var(--crimson-700);
       font-size: 12px;
       font-weight: 800;
+    }
+
+    .monogram-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
     }
 
     .zoom-row {
@@ -491,7 +504,7 @@
       <header class="header">
         <span class="pill">পুনর্মিলনী ২০২৭ • WE ARE SSC BATCH_2k21</span>
         <h1>দাওসা পীরগঞ্জ উচ্চ বিদ্যালয়ের এসএসসি ব্যাচ ২০২১-এর পুনর্মিলনী ২০২৭</h1>
-        <p>রেজিস্ট্রেশন কনফার্মেশন ফটোকার্ড ও ফ্রেম মেকার</p>
+        <p>রেজিস্ট্রেশন কনফার্মেশন ফটোকার্ড ও ফ্রেম মেকার (4:5 ফিড সেফ)</p>
       </header>
 
       <div class="body">
@@ -505,7 +518,7 @@
         </div>
 
         <div class="canvas-frame">
-          <canvas id="posterCanvas" width="1080" height="1480"></canvas>
+          <canvas id="posterCanvas" width="1080" height="1350"></canvas>
         </div>
         <p class="tip">
           বৃত্তাকার ফ্রেমে নিজের ছবি টেনে বসান • স্লাইডার বা দুই আঙুলে জুম করুন
@@ -533,6 +546,18 @@
           <span>আপনার প্রোফাইল ছবি দিন (JPG / PNG)</span>
         </label>
         <input id="userPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" />
+
+        <div class="panel">
+          <div class="panel-top">
+            <label for="monogramModeSelect">ছবি না দিলে ডিফল্ট পিক</label>
+            <span class="badge-val">ডিফল্ট</span>
+          </div>
+          <select id="monogramModeSelect" class="monogram-select">
+            <option value="photo">ছবি ব্যবহার করুন</option>
+            <option value="boy">ছেলেদের ডিফল্ট পিক</option>
+            <option value="girl">মেয়েদের ডিফল্ট পিক</option>
+          </select>
+        </div>
 
         <div class="panel">
           <div class="panel-top">
@@ -613,6 +638,7 @@
     const memberNameInput = document.getElementById("memberNameInput");
     const clearNameBtn = document.getElementById("clearNameBtn");
     const userPhotoInput = document.getElementById("userPhotoInput");
+    const monogramModeSelect = document.getElementById("monogramModeSelect");
 
     const zoomSlider = document.getElementById("zoomSlider");
     const zoomOutBtn = document.getElementById("zoomOutBtn");
@@ -636,6 +662,7 @@
     const statusBox = document.getElementById("statusBox");
 
     let mode = "poster";
+    let avatarMode = "photo"; // "photo" | "boy" | "girl"
     let memberName = "";
     let userImg = null;
     let hasCustomUserPhoto = false;
@@ -680,8 +707,8 @@ ${SLOGAN_TEXT}`;
 
     function getCutout() {
       return mode === "profile"
-        ? { cx: 540, cy: 556, r: 274 }
-        : { cx: 540, cy: 552, r: 288 };
+        ? { cx: 540, cy: 486, r: 238 }
+        : { cx: 540, cy: 482, r: 250 };
     }
 
     function fitUserPhoto(resetFilters = false) {
@@ -778,7 +805,7 @@ ${SLOGAN_TEXT}`;
     }
 
     function drawSkyAndDecor(w, h) {
-      const sky = ctx.createRadialGradient(w * 0.5, h * 0.25, 45, w * 0.5, h * 0.36, w * 1.05);
+      const sky = ctx.createRadialGradient(w * 0.5, h * 0.24, 45, w * 0.5, h * 0.34, w * 1.02);
       sky.addColorStop(0, "#ffffff");
       sky.addColorStop(0.45, "#7dd3fc");
       sky.addColorStop(1, "#0369a1");
@@ -786,38 +813,36 @@ ${SLOGAN_TEXT}`;
       ctx.fillRect(0, 0, w, h);
 
       ctx.save();
-      ctx.translate(w / 2, h * 0.34);
+      ctx.translate(w / 2, h * 0.33);
       for (let i = 0; i < 28; i++) {
         ctx.rotate((Math.PI * 2) / 28);
         ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.28)" : "rgba(12,74,110,0.08)";
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.lineTo(-62, -1350);
-        ctx.lineTo(62, -1350);
+        ctx.lineTo(-62, -1300);
+        ctx.lineTo(62, -1300);
         ctx.closePath();
         ctx.fill();
       }
       ctx.restore();
 
-      // সোনালী ফ্রেম বর্ডার ও স্টার
       ctx.save();
       ctx.strokeStyle = "rgba(250, 204, 21, 0.72)";
       ctx.lineWidth = 8;
       ctx.strokeRect(14, 14, w - 28, h - 28);
       ctx.restore();
 
-      drawLeafCluster(22, 44, 0.55, 1.12);
-      drawLeafCluster(116, 24, 0.92, 0.9);
-      drawLeafCluster(18, 170, 0.2, 0.92);
-      drawLeafCluster(w - 22, 44, 2.58, 1.12);
-      drawLeafCluster(w - 116, 24, 2.22, 0.9);
-      drawLeafCluster(w - 18, 170, 2.94, 0.92);
+      drawLeafCluster(22, 44, 0.55, 1.05);
+      drawLeafCluster(116, 24, 0.92, 0.85);
+      drawLeafCluster(18, 160, 0.2, 0.88);
+      drawLeafCluster(w - 22, 44, 2.58, 1.05);
+      drawLeafCluster(w - 116, 24, 2.22, 0.85);
+      drawLeafCluster(w - 18, 160, 2.94, 0.88);
 
-      // বৃত্তের দুই পাশে ডেকোরেটিভ স্টার
-      drawStar(146, 460, 4, 24, 8, "rgba(254, 240, 138, 0.92)");
-      drawStar(934, 460, 4, 24, 8, "rgba(254, 240, 138, 0.92)");
-      drawStar(132, 665, 4, 18, 6, "rgba(255, 255, 255, 0.85)");
-      drawStar(948, 665, 4, 18, 6, "rgba(255, 255, 255, 0.85)");
+      drawStar(150, 420, 4, 22, 7.5, "rgba(254, 240, 138, 0.92)");
+      drawStar(930, 420, 4, 22, 7.5, "rgba(254, 240, 138, 0.92)");
+      drawStar(136, 595, 4, 17, 5.8, "rgba(255, 255, 255, 0.85)");
+      drawStar(944, 595, 4, 17, 5.8, "rgba(255, 255, 255, 0.85)");
     }
 
     function drawHeader(w) {
@@ -825,18 +850,16 @@ ${SLOGAN_TEXT}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      // ১. বিদ্যালয়ের নাম
-      ctx.font = "900 54px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
-      ctx.lineWidth = 11;
+      ctx.font = "900 50px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.lineWidth = 10;
       ctx.strokeStyle = "#ffffff";
       ctx.strokeText("দাওসা পীরগঞ্জ উচ্চ বিদ্যালয়ের", w / 2, 48, w - 160);
       ctx.fillStyle = "#1e3a8a";
       ctx.fillText("দাওসা পীরগঞ্জ উচ্চ বিদ্যালয়ের", w / 2, 48, w - 160);
 
-      // ২. ব্যাচ পিল
-      const bw = 590;
-      const bh = 46;
-      const by = 82;
+      const bw = 570;
+      const bh = 44;
+      const by = 80;
       const bg = ctx.createLinearGradient(w / 2 - bw / 2, by, w / 2 + bw / 2, by);
       bg.addColorStop(0, "#eab308");
       bg.addColorStop(0.5, "#fef08a");
@@ -850,21 +873,65 @@ ${SLOGAN_TEXT}`;
       ctx.stroke();
 
       ctx.fillStyle = "#0f172a";
-      ctx.font = "900 32px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.font = "900 30px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
       ctx.fillText("এসএসসি ব্যাচ-২০২১-এর", w / 2, by + bh / 2 + 2, bw - 30);
 
-      // ৩. পুনর্মিলনী ২০২৭ (একক লাইন, ওভারল্যাপিং-মুক্ত)
-      const hy = 180;
-      ctx.font = "900 84px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      const hy = 172;
+      ctx.font = "900 78px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
       ctx.shadowColor = "rgba(15, 23, 42, 0.34)";
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 5;
-      ctx.lineWidth = 14;
+      ctx.lineWidth = 13;
       ctx.strokeStyle = "#ffffff";
       ctx.strokeText("পুনর্মিলনী ২০২৭", w / 2, hy, w - 90);
       ctx.shadowColor = "transparent";
       ctx.fillStyle = "#b91c1c";
       ctx.fillText("পুনর্মিলনী ২০২৭", w / 2, hy, w - 90);
+
+      ctx.restore();
+    }
+
+    // কোনো লেখা ছাড়া ছেলেদের ও মেয়েদের আলাদা ডিফল্ট সিলুয়েট পিক
+    function drawGenderDefaultPic(c, gender) {
+      const isBoy = gender === "boy";
+      const bgGrad = ctx.createLinearGradient(c.cx, c.cy - c.r, c.cx, c.cy + c.r);
+      if (isBoy) {
+        bgGrad.addColorStop(0, "#e0f2fe");
+        bgGrad.addColorStop(1, "#cbd5e1");
+      } else {
+        bgGrad.addColorStop(0, "#fce7f3");
+        bgGrad.addColorStop(1, "#e2e8f0");
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(c.cx - c.r, c.cy - c.r, c.r * 2, c.r * 2);
+
+      const silColor = isBoy ? "#334155" : "#475569";
+      ctx.save();
+      ctx.fillStyle = silColor;
+
+      if (isBoy) {
+        // ছেলেদের মাথা ও প্রশস্ত কাঁধের সিলুয়েট
+        ctx.beginPath();
+        ctx.arc(c.cx, c.cy - 68, 78, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.ellipse(c.cx, c.cy + 195, 198, 152, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // মেয়েদের চুল, মাথা ও চিকন কাঁধের সিলুয়েট
+        ctx.beginPath();
+        ctx.ellipse(c.cx, c.cy - 34, 104, 122, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(c.cx, c.cy - 64, 72, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.ellipse(c.cx, c.cy + 206, 174, 144, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+      }
 
       ctx.restore();
     }
@@ -881,7 +948,9 @@ ${SLOGAN_TEXT}`;
       ctx.fillStyle = "#e2e8f0";
       ctx.fillRect(c.cx - c.r, c.cy - c.r, c.r * 2, c.r * 2);
 
-      if (userImg) {
+      if (avatarMode === "boy" || avatarMode === "girl") {
+        drawGenderDefaultPic(c, avatarMode);
+      } else if (userImg) {
         ctx.filter = `brightness(${brightness}%) contrast(${contrast}%)`;
         ctx.translate(c.cx + offsetX, c.cy + offsetY);
         ctx.rotate((rotationDeg * Math.PI) / 180);
@@ -892,12 +961,12 @@ ${SLOGAN_TEXT}`;
 
       ctx.save();
       ctx.shadowColor = "rgba(15, 23, 42, 0.34)";
-      ctx.shadowBlur = 24;
+      ctx.shadowBlur = 22;
       ctx.shadowOffsetY = 8;
 
       ctx.beginPath();
-      ctx.arc(c.cx, c.cy, c.r + 18, 0, Math.PI * 2);
-      ctx.lineWidth = 10;
+      ctx.arc(c.cx, c.cy, c.r + 16, 0, Math.PI * 2);
+      ctx.lineWidth = 9;
       ctx.strokeStyle = "#ffffff";
       ctx.stroke();
       ctx.shadowColor = "transparent";
@@ -907,8 +976,8 @@ ${SLOGAN_TEXT}`;
       ringGrad.addColorStop(0.5, "#fef08a");
       ringGrad.addColorStop(1, "#d97706");
       ctx.beginPath();
-      ctx.arc(c.cx, c.cy, c.r + 6, 0, Math.PI * 2);
-      ctx.lineWidth = 14;
+      ctx.arc(c.cx, c.cy, c.r + 5, 0, Math.PI * 2);
+      ctx.lineWidth = 13;
       ctx.strokeStyle = ringGrad;
       ctx.stroke();
       ctx.restore();
@@ -917,14 +986,13 @@ ${SLOGAN_TEXT}`;
     function drawLowerSection(w, h) {
       ctx.save();
 
-      // নিচের গ্লসি সবুজ-সোনালী ঢেউ
       ctx.beginPath();
-      ctx.moveTo(0, 882);
-      ctx.bezierCurveTo(w * 0.28, 842, w * 0.72, 918, w, 876);
+      ctx.moveTo(0, 770);
+      ctx.bezierCurveTo(w * 0.28, 730, w * 0.72, 805, w, 765);
       ctx.lineTo(w, h);
       ctx.lineTo(0, h);
       ctx.closePath();
-      const waveGreen = ctx.createLinearGradient(0, 868, 0, h);
+      const waveGreen = ctx.createLinearGradient(0, 755, 0, h);
       waveGreen.addColorStop(0, "#16a34a");
       waveGreen.addColorStop(0.55, "#15803d");
       waveGreen.addColorStop(1, "#052e16");
@@ -932,8 +1000,8 @@ ${SLOGAN_TEXT}`;
       ctx.fill();
 
       ctx.beginPath();
-      ctx.moveTo(0, h - 134);
-      ctx.bezierCurveTo(w * 0.34, h - 172, w * 0.68, h - 98, w, h - 138);
+      ctx.moveTo(0, h - 122);
+      ctx.bezierCurveTo(w * 0.34, h - 156, w * 0.68, h - 90, w, h - 126);
       ctx.lineTo(w, h);
       ctx.lineTo(0, h);
       ctx.closePath();
@@ -941,84 +1009,80 @@ ${SLOGAN_TEXT}`;
       ctx.fill();
 
       ctx.beginPath();
-      ctx.moveTo(0, h - 98);
-      ctx.bezierCurveTo(w * 0.32, h - 126, w * 0.72, h - 68, w, h - 100);
+      ctx.moveTo(0, h - 92);
+      ctx.bezierCurveTo(w * 0.32, h - 118, w * 0.72, h - 66, w, h - 94);
       ctx.lineTo(w, h);
       ctx.lineTo(0, h);
       ctx.closePath();
       ctx.fillStyle = "#022c22";
       ctx.fill();
 
-      // বড় "অভিনন্দন!" ব্যাজ
-      const aw = 720;
-      const ah = 92;
-      const ay = 860;
+      const aw = 700;
+      const ah = 82;
+      const ay = 755;
       const ag = ctx.createLinearGradient(w / 2 - aw / 2, ay, w / 2 + aw / 2, ay + ah);
       ag.addColorStop(0, "#14532d");
       ag.addColorStop(0.5, "#16a34a");
       ag.addColorStop(1, "#14532d");
 
       ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
-      ctx.shadowBlur = 16;
-      ctx.shadowOffsetY = 6;
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 5;
       ctx.fillStyle = ag;
       ctx.beginPath();
       ctx.roundRect(w / 2 - aw / 2, ay, aw, ah, 999);
       ctx.fill();
       ctx.shadowColor = "transparent";
 
-      ctx.lineWidth = 4.5;
+      ctx.lineWidth = 4;
       ctx.strokeStyle = "#fef08a";
       ctx.stroke();
 
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#ffffff";
-      ctx.font = "900 58px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
-      ctx.fillText("অভিনন্দন!", w / 2, ay + ah / 2 + 3, aw - 36);
+      ctx.font = "900 52px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.fillText("অভিনন্দন!", w / 2, ay + ah / 2 + 2, aw - 36);
 
-      // ঐচ্ছিক নাম (খালি থাকলে দেখাবে না)
       const cleanName = memberName.trim();
-      let msgTopY = 982;
+      let msgTopY = 858;
 
       if (cleanName) {
-        const nw = 820;
-        const nh = 64;
-        const ny = 974;
+        const nw = 810;
+        const nh = 58;
+        const ny = 852;
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.roundRect(w / 2 - nw / 2, ny, nw, nh, 999);
         ctx.fill();
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 3.5;
         ctx.strokeStyle = "#fde047";
         ctx.stroke();
 
         ctx.fillStyle = "#022c22";
-        ctx.font = "900 40px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+        ctx.font = "900 36px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
         ctx.fillText(cleanName, w / 2, ny + nh / 2 + 2, nw - 40);
-        msgTopY = 1060;
+        msgTopY = 926;
       }
 
-      // বড় রেজিস্ট্রেশন কনফার্মেশন বক্স
-      const boxW = 920;
-      const boxH = 118;
+      const boxW = 910;
+      const boxH = 104;
       ctx.fillStyle = "#fefce8";
       ctx.beginPath();
       ctx.roundRect(w / 2 - boxW / 2, msgTopY, boxW, boxH, 999);
       ctx.fill();
-      ctx.lineWidth = 4.5;
+      ctx.lineWidth = 4;
       ctx.strokeStyle = "#eab308";
       ctx.stroke();
 
       ctx.fillStyle = "#1e3a8a";
-      ctx.font = "900 35px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
-      ctx.fillText("প্রিয় বন্ধু, আপনার রেজিস্ট্রেশন", w / 2, msgTopY + 39, boxW - 56);
-      ctx.fillText("সফলভাবে সম্পন্ন হয়েছে।", w / 2, msgTopY + 82, boxW - 56);
+      ctx.font = "900 32px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.fillText("প্রিয় বন্ধু, আপনার রেজিস্ট্রেশন", w / 2, msgTopY + 34, boxW - 56);
+      ctx.fillText("সফলভাবে সম্পন্ন হয়েছে।", w / 2, msgTopY + 72, boxW - 56);
 
-      // বড় স্মৃতির লাইন
       const mw = 760;
-      const mh = 64;
-      const my = msgTopY + 138;
+      const mh = 56;
+      const my = msgTopY + 120;
       ctx.fillStyle = "#064e3b";
       ctx.beginPath();
       ctx.roundRect(w / 2 - mw / 2, my, mw, mh, 999);
@@ -1028,23 +1092,22 @@ ${SLOGAN_TEXT}`;
       ctx.stroke();
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "900 31px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
+      ctx.font = "900 29px 'Noto Sans Bengali', 'Hind Siliguri', sans-serif";
       ctx.fillText("ফিরে আসুক স্মৃতি, জেগে উঠুক বন্ধুত্ব", w / 2, my + mh / 2 + 2, mw - 36);
 
-      // সবার শেষে বড় স্লোগান: WE ARE SSC BATCH_2k21
       const sw = 740;
-      const sh = 68;
-      const sy = h - 86;
+      const sh = 62;
+      const sy = h - 98;
       ctx.fillStyle = "#022c22";
       ctx.beginPath();
       ctx.roundRect(w / 2 - sw / 2, sy, sw, sh, 999);
       ctx.fill();
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 3.5;
       ctx.strokeStyle = "#fde047";
       ctx.stroke();
 
       ctx.fillStyle = "#fde047";
-      ctx.font = "900 38px 'Hind Siliguri', sans-serif";
+      ctx.font = "900 35px 'Hind Siliguri', sans-serif";
       ctx.fillText(SLOGAN_TEXT, w / 2, sy + sh / 2 + 2, sw - 34);
 
       ctx.restore();
@@ -1101,6 +1164,14 @@ ${SLOGAN_TEXT}`;
     posterModeBtn.addEventListener("click", () => setMode("poster"));
     profileModeBtn.addEventListener("click", () => setMode("profile"));
 
+    monogramModeSelect.addEventListener("change", (e) => {
+      avatarMode = e.target.value;
+      render();
+      if (avatarMode === "boy") notify("ছেলেদের ডিফল্ট পিক চালু হয়েছে।");
+      else if (avatarMode === "girl") notify("মেয়েদের ডিফল্ট পিক চালু হয়েছে।");
+      else notify("ছবি ব্যবহার মোড চালু হয়েছে।");
+    });
+
     memberNameInput.value = "";
     memberNameInput.addEventListener("input", (e) => {
       memberName = e.target.value;
@@ -1125,6 +1196,8 @@ ${SLOGAN_TEXT}`;
         img.onload = () => {
           userImg = img;
           hasCustomUserPhoto = true;
+          avatarMode = "photo";
+          monogramModeSelect.value = "photo";
           fitUserPhoto(true);
           render();
           notify("আপনার প্রোফাইল ছবি যুক্ত হয়েছে!");
@@ -1151,20 +1224,20 @@ ${SLOGAN_TEXT}`;
     });
 
     rotateBtn.addEventListener("click", () => {
-      if (!userImg) return;
+      if (!userImg || avatarMode !== "photo") return;
       rotationDeg = (rotationDeg + 90) % 360;
       fitUserPhoto(false);
       render();
     });
 
     flipBtn.addEventListener("click", () => {
-      if (!userImg) return;
+      if (!userImg || avatarMode !== "photo") return;
       flipX = flipX === 1 ? -1 : 1;
       render();
     });
 
     centerBtn.addEventListener("click", () => {
-      if (!userImg) return;
+      if (!userImg || avatarMode !== "photo") return;
       offsetX = 0;
       offsetY = 0;
       render();
@@ -1187,7 +1260,7 @@ ${SLOGAN_TEXT}`;
     }
 
     canvas.addEventListener("pointerdown", (e) => {
-      if (!userImg) return;
+      if (!userImg || avatarMode !== "photo") return;
       canvas.setPointerCapture(e.pointerId);
       const pt = toCanvasPt(e.clientX, e.clientY);
       pointers.set(e.pointerId, pt);
@@ -1204,7 +1277,7 @@ ${SLOGAN_TEXT}`;
     });
 
     canvas.addEventListener("pointermove", (e) => {
-      if (!userImg || !pointers.has(e.pointerId)) return;
+      if (!userImg || avatarMode !== "photo" || !pointers.has(e.pointerId)) return;
       const pt = toCanvasPt(e.clientX, e.clientY);
       pointers.set(e.pointerId, pt);
       if (pointers.size === 2 && pinchDist) {
@@ -1236,7 +1309,7 @@ ${SLOGAN_TEXT}`;
     canvas.addEventListener("pointercancel", endPointer);
 
     canvas.addEventListener("wheel", (e) => {
-      if (!userImg) return;
+      if (!userImg || avatarMode !== "photo") return;
       e.preventDefault();
       applyZoom(scale + (e.deltaY < 0 ? baseScale * 0.08 : -baseScale * 0.08));
     }, { passive: false });
@@ -1256,8 +1329,8 @@ ${SLOGAN_TEXT}`;
       }
     }
 
-    dlJpgBtn.addEventListener("click", () => downloadImage("image/jpeg", "daosa-ssc2021-reunion-2027.jpg"));
-    dlPngBtn.addEventListener("click", () => downloadImage("image/png", "daosa-ssc2021-reunion-2027.png"));
+    dlJpgBtn.addEventListener("click", () => downloadImage("image/jpeg", "daosa-ssc2021-reunion-2027-4x5.jpg"));
+    dlPngBtn.addEventListener("click", () => downloadImage("image/png", "daosa-ssc2021-reunion-2027-4x5.png"));
 
     copyBtn.addEventListener("click", () => {
       try {
